@@ -96,7 +96,7 @@ Readers are citizens, not analysts.
 - Keep `src/config.ts`, `src/lib/*` and `src/api/*` free of browser- and Vite-only APIs:
   the scripts import them under Node.
 - Type and colour come from `theme.css`: Figtree for display, Inter for text, JetBrains
-  Mono for labels only (never sentences), BetterGov blue `#0b4fd9` as the accent.
+  Mono for labels only (never sentences), BetterMalolos primary `#713B4A` as the accent.
 - Filters live in the URL so a filtered list can be shared.
 
 ## Do not
