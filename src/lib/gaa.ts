@@ -46,6 +46,8 @@ export interface GaaQuery {
   fetched: number;
   /** Families fetched but left out: the place's words are only part of longer words in the name. */
   partial: GaaProgram[];
+  /** Whole-word matches before exclusions. Different searches can share a label. */
+  keys: Set<string>;
   truncated: boolean;
   api: string;
 }
@@ -107,7 +109,9 @@ export async function resolveGaa(client: Client, config: PortalConfig, onProgres
     const { first, rows, truncated } = results[i];
     const matched = first.meta.matched ?? rows.length;
     if (!matched) return;
+    const keys = new Set<string>();
     queries.push({
+      keys,
       place: j.place,
       q: j.q,
       department_id: j.department.id,
@@ -121,6 +125,7 @@ export async function resolveGaa(client: Client, config: PortalConfig, onProgres
     for (const r of rows) {
       if (onlyInsideWords(j.q, r.name)) continue;
       const key = gaaKey(r.fam_key);
+      keys.add(key);
       const seen = byKey.get(key);
       if (!seen) byKey.set(key, { ...r, key, department: j.department.description, reasons: [j.place] });
       else if (!seen.reasons.includes(j.place)) seen.reasons.push(j.place);

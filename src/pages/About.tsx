@@ -200,7 +200,7 @@ function GaaQuestions() {
               <span role="columnheader" className="r">Check it</span>
             </div>
             {state.value.queries.map((q) => (
-              <div className="tr" role="row" key={q.place + q.department_id}>
+              <div className="tr" role="row" key={q.api + q.place}>
                 <span role="cell">
                   <strong>{q.q}</strong>
                   {q.partial.length > 0 && <span className="muted small"> · {count(q.partial.length)} left out, where the name is only part of a longer word</span>}
